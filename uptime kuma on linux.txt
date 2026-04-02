@@ -1,0 +1,79 @@
+Uptime Kuma Install (Linux, No Docker)
+✅ Step 1: প্রয়োজনীয় জিনিস install করো
+sudo apt update
+sudo apt install -y git nodejs npm
+
+👉 Node version check:
+
+node -v
+
+⚠️ Node 18+ লাগবে
+যদি কম হয়, তখন update করো:
+
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt install -y nodejs
+✅ Step 2: GitHub থেকে download করো
+git clone https://github.com/louislam/uptime-kuma.git
+cd uptime-kuma
+✅ Step 3: Setup run করো
+npm run setup
+
+git clone https://github.com/louislam/uptime-kuma.git
+cd uptime-kuma
+npm run setup
+
+# Option 1. Try it
+node server/server.js
+
+# (Recommended) Option 2. Run in the background using PM2
+# Install PM2 if you don't have it:
+npm install pm2 -g && pm2 install pm2-logrotate
+
+# Start Server
+pm2 start server/server.js --name uptime-kuma
+
+
+Step 1: পুরা delete করো
+cd ~
+rm -rf uptime-kuma
+✅ Step 2: Direct ZIP download (terminal দিয়ে)
+wget https://github.com/louislam/uptime-kuma/archive/refs/heads/master.zip
+✅ Step 3: unzip করো
+unzip master.zip
+mv uptime-kuma-master uptime-kuma
+cd uptime-kuma
+✅ Step 4: Node fix (IMPORTANT ⚠️)
+
+
+
+# sudo apt unzip ()
+
+তোমার Node 18 → অনেক issue দিচ্ছে
+👉 আমরা upgrade করি:
+
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt install -y nodejs
+
+👉 check:
+
+node -v
+
+➡️ 20+ দেখাবে
+
+✅ Step 5: Install + Build (one by one)
+npm install
+npm run build
+✅ Step 6: Run
+node server/server.js
+🌐 Browser:
+http://192.168.1.105:3001
+
+
+
+⏳ (এটা dependencies install করবে)
+
+✅ Step 4: Run করো
+node server/server.js
+🌐 Browser এ খুলবে
+http://localhost:3001
+
