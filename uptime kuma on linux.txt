@@ -12,6 +12,7 @@ node -v
 
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install -y nodejs
+option 1:
 ✅ Step 2: GitHub থেকে download করো
 git clone https://github.com/louislam/uptime-kuma.git
 cd uptime-kuma
@@ -25,7 +26,7 @@ npm run setup
 # Option 1. Try it
 node server/server.js
 
-# (Recommended) Option 2. Run in the background using PM2
+# Option 2. Run in the background using PM2
 # Install PM2 if you don't have it:
 npm install pm2 -g && pm2 install pm2-logrotate
 
@@ -33,9 +34,7 @@ npm install pm2 -g && pm2 install pm2-logrotate
 pm2 start server/server.js --name uptime-kuma
 
 
-Step 1: পুরা delete করো
-cd ~
-rm -rf uptime-kuma
+option 3:(Recommended) 
 ✅ Step 2: Direct ZIP download (terminal দিয়ে)
 wget https://github.com/louislam/uptime-kuma/archive/refs/heads/master.zip
 ✅ Step 3: unzip করো
@@ -58,15 +57,13 @@ sudo apt install -y nodejs
 
 node -v
 
-➡️ 20+ দেখাবে
-
 ✅ Step 5: Install + Build (one by one)
 npm install
 npm run build
 ✅ Step 6: Run
 node server/server.js
 🌐 Browser:
-http://192.168.1.105:3001
+http://localip:3001
 
 
 
